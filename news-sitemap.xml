@@ -1,2 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" />
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://senlantrading.org/news/articles/2026-11-26-zz-cms-154624-142.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>SENLAN TRADING</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-26T15:46:24.555+08:00</news:publication_date>
+      <news:title>测试</news:title>
+    </news:news>
+  </url>
+</urlset>
