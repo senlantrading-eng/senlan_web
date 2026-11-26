@@ -1,4 +1,6 @@
 RewriteEngine On
+# Senlan CMS withdrawn news/articles/2026-11-26-zz-cms-154624-142.html
+RewriteRule ^news/articles/2026\-11\-26\-zz\-cms\-154624\-142\.html$ - [G,L]
 
 # Public origin canonicalization. Direct TLS/Hostinger TLS termination required.
 RewriteCond %{HTTP_HOST} ^(?:www\.)?senlantrading\.org$ [NC]
