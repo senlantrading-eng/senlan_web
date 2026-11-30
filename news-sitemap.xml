@@ -11,4 +11,15 @@
       <news:title>Peru’s ASOCEM Members Export 109,198 Tonnes of Clinker</news:title>
     </news:news>
   </url>
+  <url>
+    <loc>https://senlantrading.org/news/articles/2026-12-01-baltic-week-48-panamax-freight.html</loc>
+    <news:news>
+      <news:publication>
+        <news:name>SENLAN TRADING</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-01T07:00:07+08:00</news:publication_date>
+      <news:title>Baltic Week 48: Panamax Freight Firms in Both Basins</news:title>
+    </news:news>
+  </url>
 </urlset>
