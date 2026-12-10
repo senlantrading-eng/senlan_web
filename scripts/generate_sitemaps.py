@@ -7,6 +7,7 @@ from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+from zoneinfo import ZoneInfo
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -68,7 +69,7 @@ def lastmod(article, now):
     try:
         if len(value) == 10:
             day = datetime.strptime(value, '%Y-%m-%d').date()
-            return value if day <= now.date() else None
+            return value if day <= now.astimezone(ZoneInfo('Asia/Shanghai')).date() else None
         stamp = instant(value)
         return value if stamp and stamp <= now else None
     except ValueError: return None
@@ -83,7 +84,13 @@ def collect(root):
         target = root / (unquote(parsed.path).lstrip('/') or 'index.html')
         # Compatibility aliases must never supply metadata for the actual article.
         if target.resolve() != path.resolve() or not target.is_file(): continue
-        pages[meta.canonical] = article_data(meta.schemas) or {}
+        article = article_data(meta.schemas)
+        if path == root / 'daily.html':
+            collection = next((node for node in meta.schemas if isinstance(node, dict)
+                               and node.get('@type') == 'CollectionPage' and node.get('url') == meta.canonical), {})
+            pages[meta.canonical] = {'dateModified': collection.get('dateModified')}
+        else:
+            pages[meta.canonical] = article or {}
     return pages
 
 def write_xml(path, element):

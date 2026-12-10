@@ -2,8 +2,8 @@ const I18N = {
   en: {
     hero: {
       eyebrow: "SENLAN TRADING",
-      headline: "Consistent supply for cement and concrete markets.",
-      summary: "GGBFS, GBFS, high-calcium limestone, and clinker — delivered with discipline from China.",
+      headline: "GGBFS, GBFS, limestone and clinker supplier in China",
+      summary: "SENLAN TRADING supplies these materials for cement and concrete production and coordinates bulk vessel, jumbo bag and container shipments.",
       slide1: { title: "High-Calcium Stone" },
       slide2: { title: "GGBFS" },
       slide3: { title: "GBFS" },
@@ -94,8 +94,8 @@ const I18N = {
   zh: {
     hero: {
       eyebrow: "SENLAN TRADING",
-      headline: "面向水泥与混凝土市场的稳定供应。",
-      summary: "GGBFS、GBFS、高钙石与熟料，从中国稳健交付。",
+      headline: "中国 GGBFS、GBFS、石灰石与熟料供应商",
+      summary: "森澜贸易为水泥和混凝土生产供应这些材料，并协调散货船、吨袋及集装箱运输。",
       slide1: { title: "高钙石" },
       slide2: { title: "GGBFS" },
       slide3: { title: "GBFS" },

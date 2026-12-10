@@ -3,6 +3,7 @@
 from __future__ import annotations
 import argparse
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import json
 from pathlib import Path
 import re
@@ -11,7 +12,7 @@ from urllib.parse import urljoin, urlsplit, unquote
 from check_seo import Tags
 from generate_sitemaps import ROOT, SITE, Metadata, generate
 from news_images import reject_new_duplicates
-from validate_news import validate
+from validate_news import render_collection, validate
 
 
 def git(root,*args):
@@ -67,9 +68,16 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('date');parser.add_argument('--root',type=Path,default=ROOT);parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args();root=args.root.resolve()
-    paths=plan(root,args.date);validate(root)
+    paths = plan(root,args.date)
+    source = None
+    if git(root,'diff','HEAD','--name-only','--','daily.html'):
+        source = render_collection(root, datetime.now(ZoneInfo('Asia/Shanghai')).date().isoformat())
+    validate(root, source=source)
     print(json.dumps({'files':paths,'dry_run':args.dry_run},ensure_ascii=False,indent=2))
-    if args.dry_run:return
+    if args.dry_run:
+        return
+    if source is not None:
+        (root/'daily.html').write_text(source, encoding='utf-8')
     generate(root)
     subprocess.run(['python3',str(root/'scripts/check_seo.py')],cwd=root,check=True)
     subprocess.run(['git','add','--',*paths],cwd=root,check=True)
